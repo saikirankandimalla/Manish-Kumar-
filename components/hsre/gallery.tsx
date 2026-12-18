@@ -36,7 +36,7 @@ const GALLERY: GalleryItem[] = [
 
 function GalleryTile({ item }: { item: GalleryItem }) {
   return (
-    <figure className={cn('relative min-h-56 overflow-hidden rounded-2xl bg-surface', item.className)}>
+    <figure className={cn('relative min-h-56 overflow-hidden rounded-2xl border border-gold/20 bg-surface', item.className)}>
       {item.src ? (
         <Image src={item.src} alt={item.alt} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
       ) : (
@@ -45,7 +45,7 @@ function GalleryTile({ item }: { item: GalleryItem }) {
           <span className="text-sm">Photo coming soon</span>
         </div>
       )}
-      <figcaption className="absolute bottom-3 left-3 rounded-full bg-paper/95 px-3 py-1 text-xs font-medium text-ink">
+      <figcaption className="absolute bottom-3 left-3 rounded-full border border-gold/30 bg-ink/95 px-3 py-1 text-xs font-medium text-paper">
         {item.caption}
       </figcaption>
     </figure>
@@ -54,12 +54,12 @@ function GalleryTile({ item }: { item: GalleryItem }) {
 
 export function Gallery() {
   return (
-    <section id="gallery" className="scroll-mt-28 bg-paper py-20 md:py-28">
+    <section id="gallery" className="scroll-mt-28 bg-ink py-20 md:py-28">
       <div className="mx-auto flex max-w-7xl flex-col gap-12 px-4 md:px-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col gap-4">
             <Eyebrow>Gallery</Eyebrow>
-            <h2 className="text-balance font-heading text-4xl font-semibold tracking-tight text-ink md:text-5xl">
+            <h2 className="text-balance font-heading text-4xl font-semibold tracking-tight text-paper md:text-5xl">
               Inside our classrooms
             </h2>
           </div>

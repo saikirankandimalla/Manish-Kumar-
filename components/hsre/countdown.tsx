@@ -10,7 +10,16 @@ function useRemaining(): Remaining | null {
     const tick = () => setRemaining(getRemaining(Date.now()))
     tick()
     const id = window.setInterval(tick, 1000)
-    return () => window.clearInterval(id)
+    const syncOnVisible = () => {
+      if (!document.hidden) tick()
+    }
+    document.addEventListener('visibilitychange', syncOnVisible)
+    window.addEventListener('focus', tick)
+    return () => {
+      window.clearInterval(id)
+      document.removeEventListener('visibilitychange', syncOnVisible)
+      window.removeEventListener('focus', tick)
+    }
   }, [])
   return remaining
 }
@@ -40,7 +49,7 @@ export function Countdown({ tone = 'light', size = 'lg', label = 'Next live sess
       <p
         className={cn(
           'flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em]',
-          dark ? 'text-gold' : 'text-ink',
+          dark ? 'text-gold' : 'text-[#d0d0d0]',
         )}
       >
         <span className="relative flex size-2" aria-hidden="true">
@@ -54,15 +63,14 @@ export function Countdown({ tone = 'light', size = 'lg', label = 'Next live sess
           <div
             key={key}
             className={cn(
-              'flex flex-col items-center justify-center gap-1.5 rounded-xl py-3 shadow-sm sm:py-4',
-              dark ? 'bg-gold text-ink' : 'bg-ink text-paper ring-1 ring-gold/40',
+              'flex flex-col items-center justify-center gap-1.5 rounded-xl border border-gold/30 bg-[#202020] py-3 text-paper shadow-[0_8px_24px_rgba(212,175,55,0.08)] sm:py-4',
             )}
           >
             <span
               className={cn(
                 'font-heading font-bold tabular-nums leading-none tracking-tight',
                 size === 'lg' ? 'text-3xl sm:text-5xl' : 'text-2xl sm:text-4xl',
-                !dark && 'text-gold',
+                'text-gold',
               )}
             >
               {pad(remaining?.[key])}
@@ -70,7 +78,7 @@ export function Countdown({ tone = 'light', size = 'lg', label = 'Next live sess
             <span
               className={cn(
                 'text-[10px] font-semibold uppercase tracking-[0.16em] sm:text-[11px]',
-                dark ? 'text-ink/75' : 'text-paper/75',
+              'text-[#d0d0d0]',
               )}
             >
               {unitLabel}

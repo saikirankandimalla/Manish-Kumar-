@@ -36,11 +36,11 @@ const MODULES = [
 
 export function Curriculum() {
   return (
-    <section id="curriculum" className="scroll-mt-28 bg-paper py-20 md:py-28">
+    <section id="curriculum" className="scroll-mt-28 bg-ink-soft py-20 md:py-28">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 md:px-8 lg:grid-cols-12">
         <div className="flex flex-col gap-4 lg:col-span-4">
           <Eyebrow>Curriculum</Eyebrow>
-          <h2 className="text-balance font-heading text-4xl font-semibold leading-tight tracking-tight text-ink md:text-5xl">
+          <h2 className="text-balance font-heading text-4xl font-semibold leading-tight tracking-tight text-paper md:text-5xl">
             What you will learn
           </h2>
           <p className="text-pretty leading-relaxed text-muted-foreground">
@@ -53,7 +53,7 @@ export function Curriculum() {
           {MODULES.map(({ icon: Icon, title, body }) => (
             <li key={title} className="flex flex-col gap-3 border-t border-border py-8">
               <Icon className="size-6 text-gold" aria-hidden="true" />
-              <h3 className="font-heading text-xl font-semibold text-ink">{title}</h3>
+              <h3 className="font-heading text-xl font-semibold text-paper">{title}</h3>
               <p className="leading-relaxed text-muted-foreground">{body}</p>
             </li>
           ))}

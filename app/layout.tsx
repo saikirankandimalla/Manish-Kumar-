@@ -9,7 +9,7 @@ const interTight = Inter_Tight({ subsets: ['latin'], variable: '--font-inter-tig
 export const metadata: Metadata = {
   title: 'Live Real Estate Masterclass – ₹99 | Hyderabad School of Real Estate',
   description:
-    'Learn real estate live with Manish Kumar – 20+ years of industry experience and 80+ sessions across Warangal and Hyderabad. Reserve your seat for ₹99.',
+    'Learn real estate live with Manish Kumar – 10+ years of industry experience and 80+ sessions across Warangal and Hyderabad. Reserve your seat for ₹99.',
   metadataBase: new URL('https://hsre.in'),
   openGraph: {
     title: 'Live Real Estate Masterclass – ₹99 | HSRE',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#ffffff',
+  themeColor: '#050505',
   width: 'device-width',
   initialScale: 1,
 }

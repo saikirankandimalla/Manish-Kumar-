@@ -6,7 +6,7 @@ const NAV = [
   { href: '#curriculum', label: 'Curriculum' },
   { href: '#mentor', label: 'Mentor' },
   { href: '#gallery', label: 'Gallery' },
-  { href: '#register', label: 'Register' },
+  { href: REGISTER_HREF, label: 'Register' },
 ]
 
 export function SiteHeader() {
@@ -21,7 +21,7 @@ export function SiteHeader() {
         <InlineCountdown tone="ink" />
         <span className="hidden text-xs font-bold underline underline-offset-4 sm:inline">Register – ₹99</span>
       </a>
-      <div className="border-b border-border bg-paper/95 backdrop-blur">
+      <div className="border-b border-gold/25 bg-ink/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 md:h-16 md:px-8">
           <a href="#top" aria-label="Hyderabad School of Real Estate – home">
             <BrandMark />
@@ -31,7 +31,7 @@ export function SiteHeader() {
               <a
                 key={item.href}
                 href={item.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-ink"
+                className="text-sm font-medium text-[#d0d0d0] transition-colors hover:text-gold"
               >
                 {item.label}
               </a>

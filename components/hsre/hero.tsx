@@ -4,23 +4,23 @@ import { Countdown } from './countdown'
 import { CtaLink, Eyebrow } from './primitives'
 
 const STATS = [
-  { value: '20+', label: 'Years in real estate' },
+  { value: '10+', label: 'Years in real estate' },
   { value: '80+', label: 'Live sessions completed' },
   { value: '2', label: 'Cities – Warangal & Hyderabad' },
 ]
 
 export function Hero() {
   return (
-    <section id="top" className="bg-paper">
+    <section id="top" className="bg-ink">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 pb-16 pt-10 md:px-8 md:pt-16 lg:grid-cols-12 lg:items-center lg:gap-16 lg:pb-24">
         <div className="flex flex-col gap-8 lg:col-span-7">
           <div className="flex flex-col gap-6">
             <Eyebrow>Live online masterclass · Hyderabad School of Real Estate</Eyebrow>
-            <h1 className="text-balance font-heading text-5xl font-semibold leading-[1.02] tracking-tight text-ink sm:text-6xl xl:text-7xl">
+            <h1 className="text-balance font-heading text-5xl font-semibold leading-[1.02] tracking-tight text-paper sm:text-6xl xl:text-7xl">
               Learn real estate from someone who has lived it.
             </h1>
-            <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-              A live, beginner-friendly masterclass with Manish Kumar – two decades in the industry and 80+ classroom
+            <p className="max-w-xl text-pretty text-lg leading-relaxed text-[#d0d0d0]">
+              A live, beginner-friendly masterclass with Manish Kumar – 10+ years in the industry and 80+ classroom
               sessions across Warangal and Hyderabad, now open to you online.
             </p>
           </div>
@@ -39,7 +39,7 @@ export function Hero() {
         </div>
 
         <figure className="relative order-first lg:order-none lg:col-span-5">
-          <div className="overflow-hidden rounded-2xl bg-surface">
+          <div className="overflow-hidden rounded-2xl border border-gold/35 bg-surface shadow-[0_20px_60px_rgba(212,175,55,0.12)]">
             <Image
               src="/images/manish-kumar.jpeg"
               alt="Manish Kumar, lead mentor at Hyderabad School of Real Estate"
@@ -50,23 +50,23 @@ export function Hero() {
               className="aspect-[4/5] h-auto w-full object-cover object-top"
             />
           </div>
-          <figcaption className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-4 rounded-xl bg-paper/95 px-5 py-4 backdrop-blur">
+          <figcaption className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-4 rounded-xl border border-gold/25 bg-ink/95 px-5 py-4 backdrop-blur">
             <span className="flex flex-col">
-              <span className="font-heading text-base font-semibold text-ink">Manish Kumar</span>
-              <span className="text-sm text-muted-foreground">Lead Mentor, HSRE</span>
+              <span className="font-heading text-base font-semibold text-paper">Manish Kumar</span>
+              <span className="text-sm text-[#d0d0d0]">Lead Mentor, HSRE</span>
             </span>
-            <span className="shrink-0 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-xs font-semibold text-paper">20+ yrs</span>
+            <span className="shrink-0 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-xs font-semibold text-paper">10+ yrs</span>
           </figcaption>
         </figure>
       </div>
 
-      <div className="border-y border-border bg-surface">
+      <div className="border-y border-border bg-ink-soft">
         <dl className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-border px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 md:px-8">
           {STATS.map((stat) => (
             <div key={stat.label} className="flex items-baseline gap-4 py-6 sm:flex-col sm:gap-1 sm:px-8 sm:first:pl-0">
               <dt className="sr-only">{stat.label}</dt>
-              <dd className="font-heading text-4xl font-semibold tracking-tight text-ink md:text-5xl">{stat.value}</dd>
-              <dd className="text-sm text-muted-foreground">{stat.label}</dd>
+              <dd className="font-heading text-4xl font-semibold tracking-tight text-gold md:text-5xl">{stat.value}</dd>
+              <dd className="text-sm text-[#d0d0d0]">{stat.label}</dd>
             </div>
           ))}
         </dl>

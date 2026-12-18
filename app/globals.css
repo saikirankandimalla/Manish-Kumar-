@@ -43,34 +43,34 @@
 }
 
 :root {
-  color-scheme: light;
-  /* International palette: midnight ink, brass, white, cool grey */
-  --ink: #0a1626;
-  --ink-soft: #16243a;
-  --gold: #c9a24c;
-  --gold-soft: #e7d3a2;
+  color-scheme: dark;
+  /* Luxury black, white and gold theme */
+  --ink: #050505;
+  --ink-soft: #101010;
+  --gold: #d4af37;
+  --gold-soft: #f5c542;
   --paper: #ffffff;
-  --surface: #f2f3f5;
+  --surface: #171717;
 
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --card: var(--paper);
-  --card-foreground: var(--ink);
-  --popover: var(--paper);
-  --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--paper);
-  --secondary: var(--surface);
-  --secondary-foreground: var(--ink);
-  --muted: var(--surface);
-  --muted-foreground: #5a6372;
+  --background: var(--ink);
+  --foreground: var(--paper);
+  --card: #171717;
+  --card-foreground: var(--paper);
+  --popover: #202020;
+  --popover-foreground: var(--paper);
+  --primary: var(--gold);
+  --primary-foreground: var(--ink);
+  --secondary: #202020;
+  --secondary-foreground: var(--paper);
+  --muted: #202020;
+  --muted-foreground: #a0a0a0;
   --accent: var(--gold);
   --accent-foreground: var(--ink);
   --destructive: #c0392b;
-  --border: #e3e5e9;
-  --input: #d5d8de;
+  --border: rgba(212, 175, 55, 0.25);
+  --input: rgba(212, 175, 55, 0.25);
   --ring: var(--gold);
-  --radius: 0.625rem;
+  --radius: 0.5rem;
 }
 
 @layer base {
@@ -83,5 +83,16 @@
   body {
     @apply bg-background text-foreground font-sans;
     overflow-x: hidden;
+  }
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [id] {
+    scroll-margin-top: 7rem;
   }
 }
