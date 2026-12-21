@@ -3,7 +3,7 @@ import { Countdown } from './countdown'
 import { CtaLink, Eyebrow } from './primitives'
 
 const INCLUDES = [
-  'Live interactive session with Manish Kumar',
+  'Live interactive session with Manish Kumar Netha',
   'Beginner-friendly real estate fundamentals',
   'Live Q&A at the end of the session',
   'Joining details shared after payment',
@@ -31,7 +31,8 @@ export function Registration() {
           <div className="grid gap-8 px-6 py-8 md:grid-cols-2 md:px-10 md:py-10">
             <div className="flex flex-col gap-2">
               <span className="text-sm font-medium text-muted-foreground">Masterclass seat</span>
-              <span className="flex items-baseline gap-2">
+              <span className="flex flex-wrap items-baseline gap-3">
+                <span className="font-heading text-3xl font-semibold text-red-500 line-through decoration-red-500">₹1,999</span>
                 <span className="font-heading text-6xl font-semibold tracking-tight text-gold">₹99</span>
                 <span className="text-sm text-muted-foreground">one-time</span>
               </span>

@@ -10,7 +10,7 @@ const MODULES = [
   {
     icon: MapPinned,
     title: 'Reading growth corridors',
-    body: 'Why locations grow, how infrastructure shapes demand, and how to read a micro-market in Hyderabad and Warangal.',
+    body: 'Why locations grow, how infrastructure shapes demand, and how to read markets across Telangana and Andhra Pradesh.',
   },
   {
     icon: FileCheck2,

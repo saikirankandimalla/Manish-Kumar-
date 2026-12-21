@@ -68,7 +68,7 @@ export function SiteFooter() {
             ))}
           </div>
           <p className="text-sm text-paper/60">
-            © {new Date().getFullYear()} Hyderabad School of Real Estate · Warangal &amp; Hyderabad ·{' '}
+            © {new Date().getFullYear()} Hyderabad School of Real Estate · Telangana, Andhra Pradesh &amp; Dubai ·{' '}
             <a href="https://hsre.in" className="underline-offset-4 hover:text-gold hover:underline">
               hsre.in
             </a>

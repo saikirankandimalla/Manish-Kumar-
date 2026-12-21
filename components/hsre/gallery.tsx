@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils'
 import { Eyebrow } from './primitives'
 
 type GalleryItem = { src?: string; alt: string; caption: string; className?: string }
+type VideoItem = { videoId: string; title: string; description: string }
 
 const GALLERY: GalleryItem[] = [
   {
@@ -31,6 +32,19 @@ const GALLERY: GalleryItem[] = [
     src: '/images/gallery/IMG_9212.jpg',
     alt: 'HSRE mentors and students after a classroom session',
     caption: 'Classroom session',
+  },
+]
+
+const VIDEOS: VideoItem[] = [
+  {
+    videoId: 'M7lc1UVf-VE',
+    title: 'Offline training',
+    description: 'A preview for the in-person real estate training video.',
+  },
+  {
+    videoId: 'M7lc1UVf-VE',
+    title: 'Site visit training',
+    description: 'A preview for the property site visit training video.',
   },
 ]
 
@@ -64,12 +78,33 @@ export function Gallery() {
             </h2>
           </div>
           <p className="max-w-md text-pretty leading-relaxed text-muted-foreground">
-            Moments from 80+ sessions across Warangal and Hyderabad.
+            Moments and training highlights across Telangana, Andhra Pradesh and Dubai.
           </p>
         </div>
         <div className="grid auto-rows-[14rem] gap-4 sm:grid-cols-4">
           {GALLERY.map((item) => (
             <GalleryTile key={item.caption} item={item} />
+          ))}
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          {VIDEOS.map((video) => (
+            <article key={video.title} className="overflow-hidden rounded-2xl border border-gold/20 bg-surface">
+              <div className="aspect-video">
+                <iframe
+                  className="h-full w-full"
+                  src={`https://www.youtube.com/embed/${video.videoId}`}
+                  title={video.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              </div>
+              <div className="flex flex-col gap-2 px-5 py-5">
+                <h3 className="font-heading text-xl font-semibold text-paper">{video.title}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{video.description}</p>
+              </div>
+            </article>
           ))}
         </div>
       </div>
