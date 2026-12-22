@@ -28,6 +28,14 @@ function LinkedinIcon({ className }: { className?: string }) {
   )
 }
 
+function YouTubeIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+    </svg>
+  )
+}
+
 const SOCIAL_LINKS = [
   {
     label: 'Instagram',
@@ -43,6 +51,11 @@ const SOCIAL_LINKS = [
     label: 'LinkedIn',
     href: 'https://www.facebook.com/manish.kumar.645847',
     icon: LinkedinIcon,
+  },
+  {
+    label: 'YouTube',
+    href: 'https://www.youtube.com/',
+    icon: YouTubeIcon,
   },
 ] as const
 
@@ -83,6 +96,16 @@ export function MobileStickyCta() {
   return (
     <>
       <div className="fixed bottom-32 right-3 z-40 flex flex-col gap-2 sm:right-4 lg:bottom-6">
+        <a
+          href="https://www.youtube.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="YouTube"
+          title="YouTube"
+          className="flex size-11 items-center justify-center rounded-full border border-gold/40 bg-ink text-gold shadow-[0_8px_24px_rgba(212,175,55,0.18)] transition-transform hover:-translate-y-0.5"
+        >
+          <YouTubeIcon className="size-5" />
+        </a>
         <a
           href="https://www.facebook.com/manish.kumar.645847"
           target="_blank"

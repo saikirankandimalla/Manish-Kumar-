@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { CtaLink, Eyebrow } from './primitives'
 
 const HIGHLIGHTS = [
@@ -29,21 +30,34 @@ export function Mentor() {
         <div className="flex flex-col gap-10 lg:justify-center">
           <div className="flex flex-col gap-4">
             <Eyebrow className="text-gold">Meet your mentor</Eyebrow>
-            <h2 className="font-heading text-5xl font-semibold tracking-tight md:text-6xl">Manish Kumar Netha</h2>
-            <p className="font-heading text-lg font-semibold text-gold">
-              Real Estate Strategist | Trainer | Entrepreneur
-            </p>
-            <p className="max-w-2xl text-pretty text-lg leading-relaxed text-paper/75">
-              Mentor at Hyderabad School of Real Estate. With 10+ years in the industry, Manish has conducted 80+ live
-              sessions across Telangana, Andhra Pradesh and Dubai – turning complex markets, documents and deals into
-              clear, practical lessons anyone can follow.
-            </p>
-            <p className="text-sm font-medium text-paper/60">Training across Telangana, Andhra Pradesh and Dubai</p>
-            <p className="max-w-3xl text-pretty leading-relaxed text-paper/65">
-              Learn how to evaluate a property, compare locations, understand market demand, verify documents, select
-              a suitable project and build a long-term real estate business – whether you are a first-time buyer,
-              aspiring agent or property investor.
-            </p>
+            <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+              <div className="flex flex-col gap-4">
+                <h2 className="font-heading text-5xl font-semibold tracking-tight md:text-6xl">Manish Kumar Netha</h2>
+                <p className="font-heading text-lg font-semibold text-gold">
+                  Real Estate Strategist | Trainer | Entrepreneur
+                </p>
+                <p className="max-w-2xl text-pretty text-lg leading-relaxed text-paper/75">
+                  Mentor at Hyderabad School of Real Estate. With 10+ years in the industry, Manish has conducted 80+ live
+                  sessions across Telangana, Andhra Pradesh and Dubai – turning complex markets, documents and deals into
+                  clear, practical lessons anyone can follow.
+                </p>
+                <p className="text-sm font-medium text-paper/60">Training across Telangana, Andhra Pradesh and Dubai</p>
+                <p className="max-w-3xl text-pretty leading-relaxed text-paper/65">
+                  Learn how to evaluate a property, compare locations, understand market demand, verify documents, select
+                  a suitable project and build a long-term real estate business – whether you are a first-time buyer,
+                  aspiring agent or property investor.
+                </p>
+              </div>
+              <figure className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-gold/30 bg-surface">
+                <Image
+                  src="https://thomestowers.com/wp-content/uploads/2026/12/Conference-Speaker-Making-Precision-Gesture.png"
+                  alt="Manish Kumar Netha delivering a live conference training"
+                  fill
+                  sizes="(min-width: 1024px) 22rem, 100vw"
+                  className="object-cover"
+                />
+              </figure>
+            </div>
           </div>
 
           <ul className="grid gap-x-8 sm:grid-cols-2">

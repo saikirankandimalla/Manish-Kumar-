@@ -8,43 +8,63 @@ type VideoItem = { videoId: string; title: string; description: string }
 
 const GALLERY: GalleryItem[] = [
   {
-    src: '/images/gallery/IMG_8109.jpg',
-    alt: 'Student receiving her Hyderabad School of Real Estate certificate on stage while Manish Kumar applauds',
-    caption: 'Certificate ceremony',
+    src: 'https://thomestowers.com/wp-content/uploads/2026/06/IMG_9210-scaled.jpg',
+    alt: 'HSRE students and team at a training event',
+    caption: 'Training event',
     className: 'sm:col-span-2 sm:row-span-2',
   },
   {
-    src: '/images/gallery/IMG_9212.jpg',
-    alt: 'Graduating batch posing with mentors in the HSRE classroom',
+    src: 'https://thomestowers.com/wp-content/uploads/2026/06/IMG_9222-scaled.jpg',
+    alt: 'Real estate classroom learning session',
+    caption: 'Classroom session',
+  },
+  {
+    src: 'https://thomestowers.com/wp-content/uploads/2026/06/IMG_9212-scaled.jpg',
+    alt: 'HSRE students during a group training',
     caption: 'Hyderabad batch',
   },
   {
-    src: '/images/gallery/IMG_0297.jpg',
-    alt: 'Large group of students giving a thumbs up during an outdoor site visit',
+    src: 'https://thomestowers.com/wp-content/uploads/2026/06/IMG_8109-scaled.jpg',
+    alt: 'Student receiving a certificate',
+    caption: 'Certificate ceremony',
+  },
+  {
+    src: 'https://thomestowers.com/wp-content/uploads/2026/06/IMG_20251130_123518-scaled.jpg',
+    alt: 'HSRE site visit with students',
     caption: 'Site visit',
   },
   {
-    src: '/images/gallery/IMG_0297.jpg',
-    alt: 'Students on a field visit with the HSRE team',
+    src: 'https://thomestowers.com/wp-content/uploads/2026/06/IMG_0297-scaled.jpg',
+    alt: 'Outdoor real estate field training',
     caption: 'Field learning',
   },
   {
-    src: '/images/gallery/IMG_9212.jpg',
-    alt: 'HSRE mentors and students after a classroom session',
-    caption: 'Classroom session',
+    src: 'https://thomestowers.com/wp-content/uploads/2026/06/IMG_20251214_125219.jpg',
+    alt: 'Mentor interacting with training participants',
+    caption: 'Mentor session',
+  },
+  {
+    src: 'https://thomestowers.com/wp-content/uploads/2026/06/IMG_8163-scaled.jpg',
+    alt: 'Real estate training group photograph',
+    caption: 'Training batch',
   },
 ]
 
 const VIDEOS: VideoItem[] = [
   {
-    videoId: 'M7lc1UVf-VE',
+    videoId: '9VcNw5H_vf0',
     title: 'Offline training',
-    description: 'A preview for the in-person real estate training video.',
+    description: 'In-person real estate training at Hyderabad School of Real Estate.',
   },
   {
-    videoId: 'M7lc1UVf-VE',
+    videoId: 'NYb67iLQIUM',
     title: 'Site visit training',
-    description: 'A preview for the property site visit training video.',
+    description: 'Property site visit and field training with HSRE.',
+  },
+  {
+    videoId: '1ZyC6p4m53U',
+    title: 'Real estate training',
+    description: 'Watch more practical real estate learning from HSRE.',
   },
 ]
 

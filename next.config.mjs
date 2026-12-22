@@ -5,6 +5,13 @@ const nextConfig = {
   },
   images: {
     unoptimized: true,
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'thomestowers.com',
+        pathname: '/wp-content/uploads/**',
+      },
+    ],
   },
   async headers() {
     return [

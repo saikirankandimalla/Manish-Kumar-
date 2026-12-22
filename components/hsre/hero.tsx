@@ -53,10 +53,10 @@ export function Hero() {
         <figure className="relative order-first lg:order-none lg:col-span-5">
           <div className="overflow-hidden rounded-2xl border border-gold/35 bg-surface shadow-[0_20px_60px_rgba(212,175,55,0.12)]">
             <Image
-              src="/images/manish-kumar.jpeg"
-              alt="Manish Kumar Netha, real estate strategist and trainer"
-              width={853}
-              height={1280}
+              src="https://thomestowers.com/wp-content/uploads/2026/12/Thoughtful-Event-Portrait-in-Navy-and-Pink.png"
+              alt="Real estate mentor Manish Kumar Netha"
+              width={1200}
+              height={1500}
               priority
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="aspect-[4/5] h-auto w-full object-cover object-top"
