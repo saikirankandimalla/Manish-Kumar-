@@ -95,27 +95,7 @@ export function SiteFooter() {
 export function MobileStickyCta() {
   return (
     <>
-      <div className="fixed bottom-32 right-3 z-40 flex flex-col gap-2 sm:right-4 lg:bottom-6">
-        <a
-          href="https://www.youtube.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="YouTube"
-          title="YouTube"
-          className="flex size-11 items-center justify-center rounded-full border border-gold/40 bg-ink text-gold shadow-[0_8px_24px_rgba(212,175,55,0.18)] transition-transform hover:-translate-y-0.5"
-        >
-          <YouTubeIcon className="size-5" />
-        </a>
-        <a
-          href="https://www.facebook.com/manish.kumar.645847"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Facebook"
-          title="Facebook"
-          className="flex size-11 items-center justify-center rounded-full border border-gold/40 bg-ink text-gold shadow-[0_8px_24px_rgba(212,175,55,0.18)] transition-transform hover:-translate-y-0.5"
-        >
-          <FacebookIcon className="size-5" />
-        </a>
+      <div className="fixed bottom-32 right-3 z-40 lg:hidden">
         <a
           href="https://www.instagram.com/manishkumar_cmo/?hl=en"
           target="_blank"
@@ -130,7 +110,10 @@ export function MobileStickyCta() {
       <div className="fixed inset-x-0 bottom-0 z-50 border-t border-gold/25 bg-ink/98 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_rgba(212,175,55,0.12)] lg:hidden">
         <div className="flex flex-col gap-2.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="whitespace-nowrap text-[11px] font-bold uppercase tracking-wider text-gold">Starts in</span>
+            <div className="flex items-center gap-2 whitespace-nowrap">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-gold">Starts in</span>
+              <span className="text-xs font-bold text-red-500 line-through decoration-red-500 decoration-2">₹1,999</span>
+            </div>
             <InlineCountdown tone="gold" />
           </div>
           <a

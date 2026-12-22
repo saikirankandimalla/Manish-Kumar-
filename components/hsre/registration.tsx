@@ -15,7 +15,7 @@ export function Registration() {
       <div className="mx-auto flex max-w-4xl flex-col gap-10 px-4 md:px-8">
         <div className="flex flex-col items-center gap-4 text-center">
           <Eyebrow>Registration open</Eyebrow>
-          <h2 className="text-balance font-heading text-4xl font-semibold tracking-tight text-paper md:text-5xl">
+          <h2 className="text-balance font-heading text-4xl font-bold tracking-[-0.5px] text-paper md:text-5xl">
             Reserve your seat
           </h2>
           <p className="max-w-lg text-pretty leading-relaxed text-muted-foreground">

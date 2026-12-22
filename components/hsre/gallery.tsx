@@ -93,7 +93,7 @@ export function Gallery() {
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col gap-4">
             <Eyebrow>Gallery</Eyebrow>
-            <h2 className="text-balance font-heading text-4xl font-semibold tracking-tight text-paper md:text-5xl">
+            <h2 className="text-balance font-heading text-4xl font-bold tracking-[-0.5px] text-paper md:text-5xl">
               Inside our classrooms
             </h2>
           </div>

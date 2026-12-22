@@ -16,7 +16,7 @@ export function Hero() {
         <div className="flex flex-col gap-8 lg:col-span-7">
           <div className="flex flex-col gap-6">
             <Eyebrow>Live online masterclass · Hyderabad School of Real Estate</Eyebrow>
-            <h1 className="text-balance font-heading text-5xl font-semibold leading-[1.02] tracking-tight text-paper sm:text-6xl xl:text-7xl">
+            <h1 className="text-balance font-heading text-5xl font-extrabold leading-[1.02] tracking-[-0.5px] text-paper sm:text-6xl xl:text-7xl">
               Learn real estate from someone who has lived it.
             </h1>
             <p className="max-w-xl text-pretty text-lg leading-relaxed text-[#d0d0d0]">

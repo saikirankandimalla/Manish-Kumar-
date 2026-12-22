@@ -40,7 +40,7 @@ export function Curriculum() {
       <div className="mx-auto grid max-w-7xl gap-12 px-4 md:px-8 lg:grid-cols-12">
         <div className="flex flex-col gap-4 lg:col-span-4">
           <Eyebrow>Curriculum</Eyebrow>
-          <h2 className="text-balance font-heading text-4xl font-semibold leading-tight tracking-tight text-paper md:text-5xl">
+          <h2 className="text-balance font-heading text-4xl font-bold leading-tight tracking-[-0.5px] text-paper md:text-5xl">
             What you will learn
           </h2>
           <p className="text-pretty leading-relaxed text-muted-foreground">

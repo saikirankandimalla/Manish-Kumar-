@@ -32,7 +32,7 @@ export function Mentor() {
             <Eyebrow className="text-gold">Meet your mentor</Eyebrow>
             <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
               <div className="flex flex-col gap-4">
-                <h2 className="font-heading text-5xl font-semibold tracking-tight md:text-6xl">Manish Kumar Netha</h2>
+                <h2 className="font-heading text-5xl font-bold tracking-[-0.5px] md:text-6xl">Manish Kumar Netha</h2>
                 <p className="font-heading text-lg font-semibold text-gold">
                   Real Estate Strategist | Trainer | Entrepreneur
                 </p>
