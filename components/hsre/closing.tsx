@@ -118,7 +118,7 @@ export function MobileStickyCta() {
           </div>
           <a
             href={REGISTER_HREF}
-            className="flex min-h-12 items-center justify-center rounded-full bg-gold px-4 font-heading text-base font-bold text-ink"
+            className="cta-attention relative flex min-h-12 items-center justify-center overflow-hidden rounded-full bg-gold px-4 font-heading text-base font-bold text-ink"
           >
             Register Now – ₹99
           </a>

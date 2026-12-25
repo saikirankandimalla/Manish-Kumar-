@@ -53,7 +53,7 @@ export function Hero() {
         <figure className="relative order-first lg:order-none lg:col-span-5">
           <div className="overflow-hidden rounded-2xl border border-gold/35 bg-surface shadow-[0_20px_60px_rgba(212,175,55,0.12)]">
             <Image
-              src="https://thomestowers.com/wp-content/uploads/2026/12/Thoughtful-Event-Portrait-in-Navy-and-Pink.png"
+              src="https://thomestowers.com/wp-content/uploads/2026/12/Conference-Speaker-Making-Precision-Gesture.png"
               alt="Real estate mentor Manish Kumar Netha"
               width={1200}
               height={1500}

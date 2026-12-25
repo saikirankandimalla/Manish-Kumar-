@@ -1,4 +1,8 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
+import { ChevronLeft, ChevronRight, Quote } from 'lucide-react'
 import { CtaLink, Eyebrow } from './primitives'
 
 const HIGHLIGHTS = [
@@ -11,19 +15,73 @@ const HIGHLIGHTS = [
 const TESTIMONIALS = [
   {
     quote: 'The session made real estate documents and market analysis easy to understand.',
-    name: 'Student testimonial',
+    name: 'Chinna',
+    role: 'HSRE learner',
+    image: '/images/gallery/testimonial-1.jpg',
   },
   {
     quote: 'Practical examples and clear guidance helped me understand how to evaluate properties.',
-    name: 'Learner testimonial',
+    name: 'Arjun',
+    role: 'Aspiring investor',
+    image: '/images/gallery/testimonial-2.jpg',
   },
   {
     quote: 'I now feel more confident asking the right questions during a site visit.',
-    name: 'Program participant',
+    name: 'Sai Kiran',
+    role: 'Program participant',
+    image: '/images/gallery/event-3.jpg',
+  },
+  {
+    quote: 'The real examples gave me clarity about careers, approvals and choosing the right opportunities.',
+    name: 'Rahul',
+    role: 'Real estate professional',
+    image: '/images/gallery/event-4.jpg',
+  },
+  {
+    quote: 'Every concept was explained in a simple, practical way that I could apply immediately.',
+    name: 'Venkatesh',
+    role: 'First-time buyer',
+    image: '/images/gallery/event-5.jpg',
   },
 ]
 
 export function Mentor() {
+  const testimonialRef = useRef<HTMLDivElement>(null)
+  const [activeTestimonial, setActiveTestimonial] = useState(0)
+
+  const scrollToTestimonial = (index: number) => {
+    const next = (index + TESTIMONIALS.length) % TESTIMONIALS.length
+    const carousel = testimonialRef.current
+    const card = carousel?.querySelector<HTMLElement>(`[data-testimonial-index="${next}"]`)
+    if (carousel && card) {
+      carousel.scrollTo({
+        left: card.offsetLeft - (carousel.clientWidth - card.clientWidth) / 2,
+        behavior: 'smooth',
+      })
+    }
+    setActiveTestimonial(next)
+  }
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reducedMotion) return
+    const timer = window.setInterval(() => {
+      setActiveTestimonial((current) => {
+        const next = (current + 1) % TESTIMONIALS.length
+        const carousel = testimonialRef.current
+        const card = carousel?.querySelector<HTMLElement>(`[data-testimonial-index="${next}"]`)
+        if (carousel && card) {
+          carousel.scrollTo({
+            left: card.offsetLeft - (carousel.clientWidth - card.clientWidth) / 2,
+            behavior: 'smooth',
+          })
+        }
+        return next
+      })
+    }, 4200)
+    return () => window.clearInterval(timer)
+  }, [])
+
   return (
     <section id="mentor" className="scroll-mt-28 bg-ink py-20 text-paper md:py-28">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
@@ -50,7 +108,7 @@ export function Mentor() {
               </div>
               <figure className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-gold/30 bg-surface">
                 <Image
-                  src="https://thomestowers.com/wp-content/uploads/2026/12/Conference-Speaker-Making-Precision-Gesture.png"
+                  src="https://thomestowers.com/wp-content/uploads/2026/12/Thoughtful-Event-Portrait-in-Navy-and-Pink.png"
                   alt="Manish Kumar Netha delivering a live conference training"
                   fill
                   sizes="(min-width: 1024px) 22rem, 100vw"
@@ -70,15 +128,75 @@ export function Mentor() {
           </ul>
 
           <div className="flex flex-col gap-5">
-            <Eyebrow className="text-gold">Learner testimonials</Eyebrow>
-            <div className="grid gap-4 md:grid-cols-3">
-              {TESTIMONIALS.map((testimonial) => (
-                <figure key={testimonial.name} className="flex min-h-52 flex-col justify-between rounded-2xl border border-gold/20 bg-surface p-6">
-                  <blockquote className="text-pretty text-lg leading-relaxed text-paper/85">
-                    “{testimonial.quote}”
-                  </blockquote>
-                  <figcaption className="mt-6 text-sm font-semibold text-gold">{testimonial.name}</figcaption>
-                </figure>
+            <div className="flex items-end justify-between gap-4">
+              <div className="flex flex-col gap-3">
+                <Eyebrow className="text-gold">Learner stories</Eyebrow>
+                <h3 className="font-heading text-3xl font-bold md:text-4xl">What our learners say</h3>
+              </div>
+              <div className="flex shrink-0 gap-2">
+                <button type="button" onClick={() => scrollToTestimonial(activeTestimonial - 1)} className="flex size-11 items-center justify-center rounded-full border border-gold/30 text-gold transition-all hover:bg-gold hover:text-ink" aria-label="Previous testimonial">
+                  <ChevronLeft className="size-5" />
+                </button>
+                <button type="button" onClick={() => scrollToTestimonial(activeTestimonial + 1)} className="flex size-11 items-center justify-center rounded-full border border-gold/30 text-gold transition-all hover:bg-gold hover:text-ink" aria-label="Next testimonial">
+                  <ChevronRight className="size-5" />
+                </button>
+              </div>
+            </div>
+            <div
+              ref={testimonialRef}
+              className="-mx-4 overflow-x-auto scroll-smooth px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:-mx-8 md:px-8"
+              onScroll={() => {
+                const carousel = testimonialRef.current
+                if (!carousel) return
+                const center = carousel.scrollLeft + carousel.clientWidth / 2
+                const cards = Array.from(carousel.querySelectorAll<HTMLElement>('[data-testimonial-index]'))
+                let closest = 0
+                let closestDistance = Number.POSITIVE_INFINITY
+                cards.forEach((card, index) => {
+                  const cardCenter = card.offsetLeft + card.clientWidth / 2
+                  const distance = Math.abs(cardCenter - center)
+                  if (distance < closestDistance) {
+                    closestDistance = distance
+                    closest = index
+                  }
+                })
+                setActiveTestimonial(closest)
+              }}
+            >
+              <div className="flex w-max gap-4 pb-2">
+                {TESTIMONIALS.map((testimonial, index) => (
+                  <button
+                    key={testimonial.name}
+                    type="button"
+                    data-testimonial-index={index}
+                    onClick={() => scrollToTestimonial(index)}
+                    className={`group relative aspect-[4/5] w-[78vw] max-w-[21rem] shrink-0 overflow-hidden rounded-[1.25rem] border text-left transition-all duration-500 sm:aspect-[5/4] sm:w-[25rem] md:w-[28rem] ${activeTestimonial === index ? 'border-gold/70 scale-[1] shadow-[0_20px_60px_rgba(212,175,55,0.12)]' : 'border-gold/15 scale-[0.96]'}`}
+                    aria-label={`Read testimonial from ${testimonial.name}`}
+                  >
+                    <Image src={testimonial.image} alt="" fill sizes="(min-width: 768px) 28rem, 78vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                    <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/5" />
+                    <span className="absolute left-5 top-5 flex size-11 items-center justify-center rounded-full border border-gold/40 bg-ink/70 text-gold backdrop-blur-md">
+                      <Quote className="size-5" fill="currentColor" />
+                    </span>
+                    <span className="absolute bottom-0 left-0 right-0 p-5 md:p-7">
+                      <blockquote className="mb-5 text-pretty font-heading text-xl font-bold leading-snug text-paper md:text-2xl">
+                        “{testimonial.quote}”
+                      </blockquote>
+                      <span className="flex items-center gap-3">
+                        <span className="h-px w-8 bg-gold" />
+                        <span className="flex flex-col">
+                          <span className="font-heading text-sm font-bold text-gold">{testimonial.name}</span>
+                          <span className="text-xs text-paper/70">{testimonial.role}</span>
+                        </span>
+                      </span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="flex items-center justify-center gap-2" aria-label="Testimonial position">
+              {TESTIMONIALS.map((testimonial, index) => (
+                <button key={testimonial.name} type="button" onClick={() => scrollToTestimonial(index)} className={`h-1.5 rounded-full transition-all ${activeTestimonial === index ? 'w-8 bg-gold' : 'w-1.5 bg-paper/30'}`} aria-label={`Show testimonial ${index + 1}`} />
               ))}
             </div>
           </div>

@@ -39,7 +39,7 @@ export function CtaLink({
       href={REGISTER_HREF}
       {...(external ? { rel: 'noopener noreferrer' } : {})}
       className={cn(
-        'group inline-flex min-h-13 items-center justify-center gap-2 rounded-full px-7 font-heading text-base font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/40 shadow-[0_8px_24px_rgba(212,175,55,0.12)] hover:-translate-y-0.5',
+        'cta-attention group relative inline-flex min-h-13 items-center justify-center gap-2 overflow-hidden rounded-full px-7 font-heading text-base font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/40 shadow-[0_8px_24px_rgba(212,175,55,0.12)] hover:-translate-y-1',
         tone === 'ink' && 'border border-gold/25 bg-gold text-ink hover:bg-gold-soft',
         tone === 'gold' && 'bg-gold text-ink hover:bg-gold-soft',
         tone === 'paper' && 'bg-paper text-ink hover:bg-surface',
